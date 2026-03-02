@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alderton Capital Partners</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #12253e;
+      --gold: #c9a84c;
+      --gold-light: #e8c87a;
+      --cream: #f5f0e8;
+      --text-muted: #8a9ab5;
+      --border: rgba(201,168,76,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--navy);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.1rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .logo span { color: var(--cream); }
+    nav ul {
+      list-style: none; display: flex; gap: 2.5rem;
+    }
+    nav ul a {
+      text-decoration: none; color: var(--text-muted);
+      font-family: 'Arial', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+    .nav-cta {
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      border-radius: 1px;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--navy) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.04) 0%, transparent 70%),
+        linear-gradient(135deg, #0a1628 0%, #0f1e36 50%, #0a1628 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: linear-gradient(var(--cream) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--cream) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; max-width: 700px; }
+    .hero-eyebrow {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 400; line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.75rem;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-family: 'Arial', sans-serif;
+      font-size: 1rem; color: var(--text-muted);
+      max-width: 520px; margin-bottom: 3rem;
+    }
+    .btn-group { display: flex; gap: 1rem; align-items: center; }
+    .btn-primary {
+      padding: 0.9rem 2.2rem;
+      background: var(--gold); color: var(--navy);
+      font-family: 'Arial', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border-radius: 1px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost {
+      padding: 0.9rem 2.2rem;
+      border: 1px solid rgba(201,168,76,0.35);
+      color: var(--cream);
+      font-family: 'Arial', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border-radius: 1px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      position: absolute; right: 4rem; bottom: 6rem;
+      display: flex; gap: 3rem;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-size: 2.4rem; font-weight: 400;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 0.3rem;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px; background: var(--border);
+      margin: 0 4rem;
+    }
+
+    /* SECTION COMMON */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400; line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.95rem; color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+    .about-pillars { display: flex; flex-direction: column; gap: 1.5rem; }
+    .pillar {
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      background: rgba(201,168,76,0.02);
+    }
+    .pillar-title {
+      font-size: 1rem; color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .pillar p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+
+    /* SECTORS */
+    .sectors { background: var(--navy-mid); }
+    .sectors-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+    .sectors-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+      background: var(--border);
+    }
+    .sector-card {
+      background: var(--navy-mid);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .sector-card:hover { background: rgba(201,168,76,0.05); }
+    .sector-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.1rem;
+    }
+    .sector-card h3 {
+      font-size: 1.05rem; font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+    .sector-card p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+
+    /* PORTFOLIO */
+    .portfolio-intro {
+      max-width: 540px; margin-bottom: 3.5rem;
+    }
+    .portfolio-intro p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.95rem; color: var(--text-muted);
+    }
+    .portfolio-table {
+      width: 100%; border-collapse: collapse;
+    }
+    .portfolio-table th {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.67rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); text-align: left;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .portfolio-table td {
+      padding: 1.4rem 1.25rem;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      font-family: 'Arial', sans-serif; font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .portfolio-table td:first-child { color: var(--cream); font-size: 0.95rem; }
+    .portfolio-table tr:hover td { background: rgba(201,168,76,0.02); }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+      font-size: 0.72rem; letter-spacing: 0.08em;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    /* TEAM */
+    .team { background: var(--navy-mid); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+      margin-top: 3rem;
+    }
+    .team-card { text-align: center; }
+    .team-avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-style: italic;
+      border: 1px solid var(--border);
+    }
+    .team-card h4 { font-size: 1rem; font-weight: 400; margin-bottom: 0.25rem; }
+    .team-card p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem; color: var(--gold);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .team-card small {
+      display: block; margin-top: 0.5rem;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem;
+    }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .contact-detail-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); min-width: 80px; padding-top: 0.1rem;
+    }
+    .contact-detail-val {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem; color: var(--text-muted);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 0.75rem 1rem;
+      font-family: 'Arial', sans-serif; font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--navy-mid); }
+    .form-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--gold); color: var(--navy);
+      border: none; cursor: pointer;
+      font-family: 'Arial', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--gold-light); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.08em;
+      color: var(--text-muted); text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Alderton <span>Capital Partners</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#sectors">Sectors</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Private Equity &middot; Founded 2004</div>
+      <h1>Patient Capital.<br><em>Enduring</em> Value.</h1>
+      <p class="hero-sub">We partner with exceptional management teams to build market-defining businesses across North America and Western Europe.</p>
+      <div class="btn-group">
+        <a href="#portfolio" class="btn-primary">View Portfolio</a>
+        <a href="#contact" class="btn-ghost">Investor Inquiries</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">$14.2B</div>
+        <div class="stat-label">AUM</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">68</div>
+        <div class="stat-label">Portfolio Companies</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2.4x</div>
+        <div class="stat-label">Avg. Net MOIC</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">Our Philosophy</div>
+        <h2>Built on conviction,<br>not consensus.</h2>
+        <p>Alderton Capital Partners has spent two decades identifying businesses with durable competitive advantages and partnering with management teams who share our long-term orientation.</p>
+        <p>We bring deep operational expertise, global networks, and a patient approach to value creation — measured in years, not quarters. Our alignment with our portfolio companies is absolute: we succeed only when they do.</p>
+        <p>With offices in New York, London, and Singapore, we source proprietary opportunities through relationships built over generations.</p>
+      </div>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-title">Operational Excellence</div>
+          <p>Our operations team embeds with portfolio companies to drive measurable improvement across finance, technology, and go-to-market functions.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Proprietary Sourcing</div>
+          <p>Over 75% of our investments originate from direct relationships, enabling us to transact at attractive valuations with aligned sellers.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">ESG Integration</div>
+          <p>Sustainability considerations are embedded in our due diligence process and post-investment value creation plans from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS -->
+  <section id="sectors" class="sectors">
+    <div class="sectors-header">
+      <div>
+        <div class="section-label">Focus Areas</div>
+        <h2>Where We Invest</h2>
+      </div>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <div class="sector-icon">&#9670;</div>
+        <h3>Technology &amp; Software</h3>
+        <p>Vertical SaaS, infrastructure software, and B2B platforms with high recurring revenue and defensible market positions.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">&#9670;</div>
+        <h3>Healthcare Services</h3>
+        <p>Multi-site provider groups, healthcare IT, and specialty pharma services benefiting from demographic tailwinds.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">&#9670;</div>
+        <h3>Business Services</h3>
+        <p>Mission-critical outsourcing, professional services, and asset-light models with strong free cash flow conversion.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">&#9670;</div>
+        <h3>Financial Services</h3>
+        <p>Specialty finance, insurance distribution, and fintech platforms disrupting entrenched incumbents.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">&#9670;</div>
+        <h3>Consumer &amp; Retail</h3>
+        <p>Premium brand franchises with loyal customer bases and significant white-space for geographic or channel expansion.</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">&#9670;</div>
+        <h3>Industrial Technology</h3>
+        <p>Automation, precision manufacturing, and supply chain technology serving critical end markets globally.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="portfolio-intro">
+      <div class="section-label">Selected Holdings</div>
+      <h2>Portfolio</h2>
+      <p>A representative selection of current and realized investments across our flagship and sector-focused funds.</p>
+    </div>
+    <table class="portfolio-table">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Sector</th>
+          <th>Geography</th>
+          <th>Year</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Meridian Data Systems</td>
+          <td>Enterprise Software</td>
+          <td>United States</td>
+          <td>2022</td>
+          <td><span class="tag">Active</span></td>
+        </tr>
+        <tr>
+          <td>Vantage Health Group</td>
+          <td>Healthcare Services</td>
+          <td>United States</td>
+          <td>2021</td>
+          <td><span class="tag">Active</span></td>
+        </tr>
+        <tr>
+          <td>Castlegate Logistics</td>
+          <td>Business Services</td>
+          <td>United Kingdom</td>
+          <td>2019</td>
+          <td><span class="tag">Active</span></td>
+        </tr>
+        <tr>
+          <td>Nordlicht Insurance</td>
+          <td>Financial Services</td>
+          <td>Germany</td>
+          <td>2020</td>
+          <td><span class="tag">Active</span></td>
+        </tr>
+        <tr>
+          <td>Summit Automation</td>
+          <td>Industrial Technology</td>
+          <td>United States</td>
+          <td>2018</td>
+          <td><span class="tag" style="color:#6fcf97;border-color:rgba(111,207,151,0.3);background:rgba(111,207,151,0.08)">Realized</span></td>
+        </tr>
+        <tr>
+          <td>Brightside Consumer Co.</td>
+          <td>Consumer</td>
+          <td>United States</td>
+          <td>2016</td>
+          <td><span class="tag" style="color:#6fcf97;border-color:rgba(111,207,151,0.3);background:rgba(111,207,151,0.08)">Realized</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEAM -->
+  <section id="team" class="team">
+    <div class="section-label">Leadership</div>
+    <h2>Our Partners</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(201,168,76,0.08)">J</div>
+        <h4>James Alderton</h4>
+        <p>Managing Partner</p>
+        <small>Formerly Goldman Sachs PE, Harvard MBA</small>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(201,168,76,0.06)">C</div>
+        <h4>Caroline Weiss</h4>
+        <p>Partner, Technology</p>
+        <small>Formerly KKR, Stanford GSB</small>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(201,168,76,0.08)">R</div>
+        <h4>Robert Nakamura</h4>
+        <p>Partner, Operations</p>
+        <small>Formerly McKinsey, Wharton</small>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:rgba(201,168,76,0.06)">S</div>
+        <h4>Sarah Okonkwo</h4>
+        <p>Partner, Healthcare</p>
+        <small>Formerly TPG, Columbia MD/MBA</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Get in Touch</div>
+        <h2>Investor &amp;<br>Advisor Inquiries</h2>
+        <p>We welcome introductions from management teams, intermediaries, and institutional investors. All inquiries are treated with strict confidentiality.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-label">New York</div>
+          <div class="contact-detail-val">399 Park Avenue, 28th Floor<br>New York, NY 10022</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">London</div>
+          <div class="contact-detail-val">1 Mayfair Square<br>London W1K 6AB</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-val">inquiries@aldertoncapital.com</div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="James" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Alderton" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Organization</label>
+          <input type="text" placeholder="Firm or company name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="james@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Inquiry Type</label>
+          <select>
+            <option value="">Select type</option>
+            <option>LP Investor Relations</option>
+            <option>Investment Opportunity</option>
+            <option>M&amp;A Advisory</option>
+            <option>Portfolio Company</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Brief overview of your inquiry..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Alderton Capital Partners LP. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Disclosures</a>
+      <a href="#">GDPR</a>
+    </div>
+  </footer>
+
+</body>
+</html>

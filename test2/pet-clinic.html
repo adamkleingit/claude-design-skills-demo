@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws & Claws Veterinary Clinic — Schedule</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --teal-pale: #e6f7f6;
+      --teal-mid: #ccefed;
+      --coral: #f97316;
+      --coral-light: #fed7aa;
+      --bg: #f8fffe;
+      --white: #ffffff;
+      --text: #134e4a;
+      --text-mid: #3d6b68;
+      --text-muted: #7aadaa;
+      --border: #d1ece9;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo-area { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-paw {
+      width: 42px; height: 42px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .logo-text h1 { font-size: 1.1rem; color: var(--teal); font-weight: 700; }
+    .logo-text p { font-size: 0.75rem; color: var(--text-muted); }
+    .header-right { display: flex; align-items: center; gap: 1rem; }
+    .header-phone { font-size: 0.82rem; color: var(--text-mid); }
+    .header-phone strong { color: var(--teal); }
+    .btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; border: none;
+      transition: all 0.15s;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+    }
+    .btn-outline:hover { background: var(--teal-pale); }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: #0b7f7a; }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* SIDEBAR FORM */
+    .booking-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .booking-panel-header {
+      background: var(--teal);
+      padding: 1.25rem 1.5rem;
+    }
+    .booking-panel-header h2 {
+      font-size: 1.05rem; color: var(--white); font-weight: 700;
+    }
+    .booking-panel-header p {
+      font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-top: 0.2rem;
+    }
+    .booking-form { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field-group label {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+    }
+    .field-group textarea { resize: vertical; min-height: 80px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    /* PET TYPE SELECTOR */
+    .pet-type-selector {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+    }
+    .pet-type-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+      padding: 0.65rem 0.25rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      cursor: pointer; transition: all 0.15s;
+      font-size: 0.68rem; color: var(--text-mid); font-family: inherit;
+    }
+    .pet-type-btn:hover { border-color: var(--teal-light); }
+    .pet-type-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-pale);
+      color: var(--teal);
+    }
+    .pet-type-btn .icon { font-size: 1.4rem; }
+
+    /* TIME SLOT PICKER */
+    .time-slots {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+    }
+    .time-slot {
+      padding: 0.5rem;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      font-size: 0.75rem; text-align: center;
+      color: var(--text-mid); cursor: pointer;
+      transition: all 0.15s; font-family: inherit;
+    }
+    .time-slot:hover:not(.booked) { border-color: var(--teal); color: var(--teal); }
+    .time-slot.active { background: var(--teal); color: var(--white); border-color: var(--teal); }
+    .time-slot.booked {
+      background: #f1f5f9; color: #94a3b8; cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    /* SUBMIT */
+    .btn-book {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--teal);
+      color: white;
+      border: none; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: background 0.15s;
+      font-family: inherit;
+    }
+    .btn-book:hover { background: #0b7f7a; }
+    .form-note {
+      text-align: center;
+      font-size: 0.72rem; color: var(--text-muted);
+    }
+
+    /* RIGHT PANEL */
+    .calendar-panel {
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+
+    /* CALENDAR */
+    .calendar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .calendar-header {
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-nav {
+      display: flex; gap: 0.5rem;
+    }
+    .cal-nav-btn {
+      width: 32px; height: 32px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--text-mid);
+      transition: all 0.15s; font-family: inherit;
+    }
+    .cal-nav-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .cal-month-label { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .cal-grid { padding: 1rem 1.5rem 1.5rem; }
+    .cal-days-header {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 0.5rem;
+    }
+    .cal-day-name {
+      text-align: center; font-size: 0.68rem; font-weight: 600;
+      color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.4rem 0;
+    }
+    .cal-body { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-cell {
+      aspect-ratio: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 8px; cursor: pointer;
+      position: relative; transition: all 0.12s;
+      border: 1.5px solid transparent;
+    }
+    .cal-cell:hover:not(.empty):not(.past) {
+      background: var(--teal-pale);
+      border-color: var(--teal-mid);
+    }
+    .cal-date { font-size: 0.82rem; font-weight: 500; line-height: 1; }
+    .cal-cell.past { opacity: 0.35; cursor: default; }
+    .cal-cell.today {
+      background: var(--teal);
+      color: white;
+    }
+    .cal-cell.today:hover { background: #0b7f7a; }
+    .cal-cell.selected {
+      background: var(--teal-pale);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .cal-cell.has-appts::after {
+      content: '';
+      position: absolute; bottom: 3px;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .cal-cell.today.has-appts::after { background: white; }
+    .cal-cell.empty { cursor: default; }
+    .cal-legend {
+      display: flex; gap: 1.25rem; padding: 0.75rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--teal-pale);
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.7rem; color: var(--text-mid);
+    }
+    .legend-dot {
+      width: 10px; height: 10px; border-radius: 3px;
+    }
+
+    /* APPOINTMENTS LIST */
+    .appointments-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .appointments-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .appointments-header h3 { font-size: 0.95rem; color: var(--text); }
+    .appt-count {
+      background: var(--teal);
+      color: white;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 10px;
+    }
+    .appointments-list { padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .appt-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.15s;
+    }
+    .appt-card:hover { border-color: var(--teal-light); }
+    .appt-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .appt-details { flex: 1; }
+    .appt-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .appt-info { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .appt-time-block { text-align: right; flex-shrink: 0; }
+    .appt-time { font-size: 0.85rem; font-weight: 700; color: var(--teal); }
+    .appt-duration { font-size: 0.7rem; color: var(--text-muted); }
+    .appt-status {
+      padding: 0.15rem 0.55rem;
+      border-radius: 10px;
+      font-size: 0.68rem; font-weight: 600;
+      margin-top: 0.25rem; display: inline-block;
+    }
+    .status-confirmed { background: rgba(13,148,136,0.1); color: var(--teal); }
+    .status-pending { background: rgba(249,115,22,0.1); color: var(--coral); }
+    .status-checkedin { background: rgba(22,163,74,0.1); color: #16a34a; }
+
+    /* STAFF QUICK VIEW */
+    .staff-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+    .staff-card h3 { font-size: 0.9rem; margin-bottom: 1rem; }
+    .staff-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .staff-row {
+      display: flex; align-items: center; gap: 0.85rem;
+    }
+    .staff-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 700;
+      color: white; flex-shrink: 0;
+    }
+    .staff-info { flex: 1; }
+    .staff-name { font-size: 0.83rem; font-weight: 600; }
+    .staff-title { font-size: 0.7rem; color: var(--text-muted); }
+    .staff-load {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem;
+    }
+    .staff-appt-count { font-size: 0.7rem; color: var(--text-mid); }
+    .staff-bar-track {
+      width: 60px; height: 4px; background: var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .staff-bar-fill { height: 100%; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-area">
+      <div class="logo-paw">🐾</div>
+      <div class="logo-text">
+        <h1>Paws &amp; Claws Veterinary Clinic</h1>
+        <p>Compassionate care for every companion</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-phone">Emergency Line: <strong>(555) 012-3456</strong></div>
+      <button class="btn btn-outline">Patient Records</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- BOOKING FORM -->
+    <aside class="booking-panel">
+      <div class="booking-panel-header">
+        <h2>Book an Appointment</h2>
+        <p>New &amp; returning patients welcome</p>
+      </div>
+      <form class="booking-form" onsubmit="return handleBook(event);">
+
+        <div class="field-group">
+          <label>Pet Type</label>
+          <div class="pet-type-selector">
+            <button type="button" class="pet-type-btn active" onclick="selectPetType(this)">
+              <span class="icon">🐕</span>Dog
+            </button>
+            <button type="button" class="pet-type-btn" onclick="selectPetType(this)">
+              <span class="icon">🐈</span>Cat
+            </button>
+            <button type="button" class="pet-type-btn" onclick="selectPetType(this)">
+              <span class="icon">🐇</span>Rabbit
+            </button>
+            <button type="button" class="pet-type-btn" onclick="selectPetType(this)">
+              <span class="icon">🦜</span>Bird
+            </button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Owner Name</label>
+            <input type="text" placeholder="Jane Smith" />
+          </div>
+          <div class="field-group">
+            <label>Pet Name</label>
+            <input type="text" placeholder="Buddy" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Contact Phone</label>
+          <input type="tel" placeholder="(555) 000-0000" />
+        </div>
+
+        <div class="field-group">
+          <label>Reason for Visit</label>
+          <select>
+            <option value="">Select visit type</option>
+            <option>Annual Wellness Exam</option>
+            <option>Vaccination</option>
+            <option>Dental Cleaning</option>
+            <option>Illness / Injury</option>
+            <option>Surgery Consultation</option>
+            <option>Spay / Neuter</option>
+            <option>Follow-up Visit</option>
+            <option>Lab Work / Test Results</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Preferred Veterinarian</label>
+          <select>
+            <option value="">No preference</option>
+            <option>Dr. Elena Ramirez</option>
+            <option>Dr. David Chen</option>
+            <option>Dr. Priya Sharma</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Select a Time Slot — Monday, Mar 2</label>
+          <div class="time-slots">
+            <button type="button" class="time-slot booked">8:00 AM</button>
+            <button type="button" class="time-slot booked">8:30 AM</button>
+            <button type="button" class="time-slot" onclick="selectTime(this)">9:00 AM</button>
+            <button type="button" class="time-slot active" onclick="selectTime(this)">9:30 AM</button>
+            <button type="button" class="time-slot" onclick="selectTime(this)">10:00 AM</button>
+            <button type="button" class="time-slot booked">10:30 AM</button>
+            <button type="button" class="time-slot" onclick="selectTime(this)">11:00 AM</button>
+            <button type="button" class="time-slot" onclick="selectTime(this)">11:30 AM</button>
+            <button type="button" class="time-slot booked">1:00 PM</button>
+            <button type="button" class="time-slot" onclick="selectTime(this)">1:30 PM</button>
+            <button type="button" class="time-slot" onclick="selectTime(this)">2:00 PM</button>
+            <button type="button" class="time-slot" onclick="selectTime(this)">2:30 PM</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Additional Notes</label>
+          <textarea placeholder="Any symptoms, concerns, or special instructions..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-book">Confirm Appointment</button>
+        <p class="form-note">You'll receive a confirmation SMS &amp; email</p>
+      </form>
+    </aside>
+
+    <!-- CALENDAR + APPOINTMENTS -->
+    <div class="calendar-panel">
+
+      <!-- CALENDAR -->
+      <div class="calendar-card">
+        <div class="calendar-header">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">&#8250;</button>
+          </div>
+          <div class="cal-month-label" id="monthLabel">March 2026</div>
+          <button class="btn btn-outline" style="font-size:0.75rem;padding:0.4rem 0.9rem;" onclick="goToToday()">Today</button>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-days-header">
+            <div class="cal-day-name">Sun</div>
+            <div class="cal-day-name">Mon</div>
+            <div class="cal-day-name">Tue</div>
+            <div class="cal-day-name">Wed</div>
+            <div class="cal-day-name">Thu</div>
+            <div class="cal-day-name">Fri</div>
+            <div class="cal-day-name">Sat</div>
+          </div>
+          <div class="cal-body" id="calBody"></div>
+        </div>
+        <div class="cal-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--teal)"></div> Today
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--teal-pale);border:1.5px solid var(--teal)"></div> Selected
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--teal);border-radius:50%;width:8px;height:8px;margin-top:1px;"></div> Has appointments
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#e2e8f0"></div> Past
+          </div>
+        </div>
+      </div>
+
+      <!-- TODAY'S APPOINTMENTS -->
+      <div class="appointments-card">
+        <div class="appointments-header">
+          <h3>Monday, March 2 — Appointments</h3>
+          <span class="appt-count">7 today</span>
+        </div>
+        <div class="appointments-list">
+          <div class="appt-card">
+            <div class="appt-icon" style="background:#fef3c7">🐕</div>
+            <div class="appt-details">
+              <div class="appt-name">Max — Golden Retriever</div>
+              <div class="appt-info">Owner: Sarah Thompson &bull; Annual Wellness Exam &bull; Dr. Ramirez</div>
+            </div>
+            <div class="appt-time-block">
+              <div class="appt-time">8:00 AM</div>
+              <div class="appt-duration">30 min</div>
+              <span class="appt-status status-checkedin">Checked In</span>
+            </div>
+          </div>
+          <div class="appt-card">
+            <div class="appt-icon" style="background:#fce7f3">🐈</div>
+            <div class="appt-details">
+              <div class="appt-name">Luna — Domestic Shorthair</div>
+              <div class="appt-info">Owner: Michael Park &bull; Vaccination &bull; Dr. Chen</div>
+            </div>
+            <div class="appt-time-block">
+              <div class="appt-time">8:30 AM</div>
+              <div class="appt-duration">20 min</div>
+              <span class="appt-status status-confirmed">Confirmed</span>
+            </div>
+          </div>
+          <div class="appt-card" style="border-color:var(--teal);background:var(--teal-pale)">
+            <div class="appt-icon" style="background:var(--teal-mid)">🐕</div>
+            <div class="appt-details">
+              <div class="appt-name">Buddy — Labrador Mix</div>
+              <div class="appt-info">Owner: Jane Smith &bull; Annual Wellness Exam &bull; Dr. Ramirez</div>
+            </div>
+            <div class="appt-time-block">
+              <div class="appt-time" style="color:var(--teal)">9:30 AM</div>
+              <div class="appt-duration">30 min</div>
+              <span class="appt-status status-pending">Pending</span>
+            </div>
+          </div>
+          <div class="appt-card">
+            <div class="appt-icon" style="background:#ede9fe">🐇</div>
+            <div class="appt-details">
+              <div class="appt-name">Pebbles — Holland Lop</div>
+              <div class="appt-info">Owner: Amy Nguyen &bull; Dental Exam &bull; Dr. Sharma</div>
+            </div>
+            <div class="appt-time-block">
+              <div class="appt-time">11:00 AM</div>
+              <div class="appt-duration">45 min</div>
+              <span class="appt-status status-confirmed">Confirmed</span>
+            </div>
+          </div>
+          <div class="appt-card">
+            <div class="appt-icon" style="background:#dcfce7">🐈</div>
+            <div class="appt-details">
+              <div class="appt-name">Mochi — Siamese</div>
+              <div class="appt-info">Owner: David Lee &bull; Spay &bull; Dr. Chen</div>
+            </div>
+            <div class="appt-time-block">
+              <div class="appt-time">1:30 PM</div>
+              <div class="appt-duration">90 min</div>
+              <span class="appt-status status-confirmed">Confirmed</span>
+            </div>
+          </div>
+          <div class="appt-card">
+            <div class="appt-icon" style="background:#fff7ed">🦜</div>
+            <div class="appt-details">
+              <div class="appt-name">Rio — African Grey</div>
+              <div class="appt-info">Owner: Carlos Ruiz &bull; Illness &bull; Dr. Ramirez</div>
+            </div>
+            <div class="appt-time-block">
+              <div class="appt-time">2:30 PM</div>
+              <div class="appt-duration">30 min</div>
+              <span class="appt-status status-pending">Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAFF -->
+      <div class="staff-card">
+        <h3>Today's Veterinarians</h3>
+        <div class="staff-list">
+          <div class="staff-row">
+            <div class="staff-avatar" style="background:#0d9488">ER</div>
+            <div class="staff-info">
+              <div class="staff-name">Dr. Elena Ramirez</div>
+              <div class="staff-title">DVM &bull; Dogs, Cats, Exotics</div>
+            </div>
+            <div class="staff-load">
+              <div class="staff-appt-count">3 / 6 appts</div>
+              <div class="staff-bar-track">
+                <div class="staff-bar-fill" style="width:50%;background:var(--teal)"></div>
+              </div>
+            </div>
+          </div>
+          <div class="staff-row">
+            <div class="staff-avatar" style="background:#7c3aed">DC</div>
+            <div class="staff-info">
+              <div class="staff-name">Dr. David Chen</div>
+              <div class="staff-title">DVM, MS &bull; Surgery Specialist</div>
+            </div>
+            <div class="staff-load">
+              <div class="staff-appt-count">2 / 4 appts</div>
+              <div class="staff-bar-track">
+                <div class="staff-bar-fill" style="width:50%;background:#7c3aed"></div>
+              </div>
+            </div>
+          </div>
+          <div class="staff-row">
+            <div class="staff-avatar" style="background:#f97316">PS</div>
+            <div class="staff-info">
+              <div class="staff-name">Dr. Priya Sharma</div>
+              <div class="staff-title">VMD &bull; Small Animals &amp; Rabbits</div>
+            </div>
+            <div class="staff-load">
+              <div class="staff-appt-count">1 / 5 appts</div>
+              <div class="staff-bar-track">
+                <div class="staff-bar-fill" style="width:20%;background:var(--coral)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Calendar state
+    let currentYear = 2026;
+    let currentMonth = 2; // 0-indexed, so 2 = March
+    let selectedDay = 2;
+
+    // Days with appointments (day numbers)
+    const apptDays = new Set([2, 5, 7, 8, 10, 12, 14, 16, 17, 19, 21, 23, 24, 26, 28]);
+
+    function renderCalendar() {
+      const monthNames = ['January','February','March','April','May','June',
+                          'July','August','September','October','November','December'];
+      document.getElementById('monthLabel').textContent =
+        `${monthNames[currentMonth]} ${currentYear}`;
+
+      const body = document.getElementById('calBody');
+      body.innerHTML = '';
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      // Today reference
+      const today = new Date(2026, 2, 2); // March 2, 2026
+      const isCurrentMonth = (currentYear === 2026 && currentMonth === 2);
+
+      // Empty cells before first day
+      for (let i = 0; i < firstDay; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell empty';
+        body.appendChild(cell);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement('div');
+        let classes = 'cal-cell';
+        const isPast = isCurrentMonth && d < 2;
+        if (isPast) classes += ' past';
+        if (isCurrentMonth && d === 2) classes += ' today';
+        if (isCurrentMonth && d === selectedDay && d !== 2) classes += ' selected';
+        if (apptDays.has(d) && !isPast) classes += ' has-appts';
+        cell.className = classes;
+        cell.innerHTML = `<span class="cal-date">${d}</span>`;
+        if (!isPast) {
+          cell.onclick = () => selectDay(d, cell);
+        }
+        body.appendChild(cell);
+      }
+    }
+
+    function selectDay(day, cell) {
+      selectedDay = day;
+      renderCalendar();
+    }
+
+    function changeMonth(dir) {
+      currentMonth += dir;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      renderCalendar();
+    }
+
+    function goToToday() {
+      currentYear = 2026; currentMonth = 2; selectedDay = 2;
+      renderCalendar();
+    }
+
+    function selectPetType(btn) {
+      document.querySelectorAll('.pet-type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectTime(btn) {
+      document.querySelectorAll('.time-slot:not(.booked)').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function handleBook(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-book');
+      btn.textContent = '✓ Appointment Booked!';
+      btn.style.background = '#16a34a';
+      setTimeout(() => {
+        btn.textContent = 'Confirm Appointment';
+        btn.style.background = '';
+      }, 2500);
+      return false;
+    }
+
+    // Initial render
+    renderCalendar();
+  </script>
+
+</body>
+</html>
